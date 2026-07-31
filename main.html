@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy National Girlfriend Day</title>
+    <!-- Using a cute Google Font similar to the screenshots -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Patrick Hand', cursive;
+            background-color: #fdf0f5;
+            background-image: radial-gradient(#ffd6e5 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #ff6b9e;
+            overflow: hidden; /* Added to prevent scrollbars when hearts fall */
+        }
+
+        .card-container {
+            background-color: white;
+            border: 2px dashed #ff9cbd;
+            border-radius: 15px;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+            position: relative;
+            z-index: 10; /* Keep card above the hearts */
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .img-small {
+            max-width: 200px;
+        }
+
+        h1, h2 {
+            margin: 10px 0;
+            font-size: 1.8rem;
+            color: #ff85a2;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #555;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.2rem;
+            padding: 8px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .btn-pink { background-color: #ff9cbd; }
+        .btn-teal { background-color: #6ed1d1; }
+        
+        .letter-content {
+            font-size: 1rem;
+            color: #444;
+        }
+        
+        .kaomoji {
+            color: #ff9cbd;
+            font-size: 1.2rem;
+        }
+
+        /* Styles for falling hearts */
+        .heart {
+            position: fixed;
+            top: -10vh;
+            color: #ff6b9e;
+            font-size: 24px;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* --- NEW STYLES FOR THE POP-UP PICTURE BOX --- */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 100; /* Sit on top of everything */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 182, 193, 0.6); /* Soft pink background */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border: 3px dashed #ff9cbd;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            width: 85%;
+            max-width: 350px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #ff85a2;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #ff477e;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Background Music -->
+    <audio id="bg-music" src="I Love You So – Piano Cover _ The Walters (PIANO SHEET) [uoioBCiGoI0] (mp3cut.net).mp3" autoplay loop></audio>
+    
+    <!-- Button Click Music (ID is dot-free, SRC has the dots) -->
+    <audio id="helloSound" src="GF DAY.mp3"></audio>
+
+    <!-- --- NEW POP-UP PICTURE BOX --- -->
+    <div id="imageBox" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePicture()">×</span>
+            <h2>YAY! I love you so much 💖</h2>
+            
+            <!-- Here is your new GIF! -->
+            <img src="will-you-be-mine-will-you-be-my-girlfriend.gif" alt="Surprise!" style="margin-bottom: 0;">
+            
+        </div>
+    </div>
+
+    <div class="card-container">
+        
+        <!-- Step 1: The Envelope -->
+        <div id="step1" class="step active">
+            <img src="valentines-day-valentine.gif" alt="Pink Envelope">
+            <h2>Open mo bebi hehe <span class="kaomoji">*(>_&lt;)*</span></h2>
+            <div class="btn-group">
+                <button class="btn-pink" onclick="nextStep(2)">Yiee, open na niya</button>
+                <button class="btn-teal" onclick="handleNoClick()">No ty :( </button>
+            </div>
+        </div>
+
+        <!-- Step 2: The Greeting -->
+        <div id="step2" class="step">
+            <img src="cute-cat-cat-cute.gif" alt="Funny Cat" class="img-small">
+            <h1>HAPPY NATIONAL<br>GIRLFRIEND DAY</h1>
+            <p style="text-align: center; color: #ff85a2;">Click the next button!! <span class="kaomoji">( >&omega;<)</span></p>
+            <div class="btn-group">
+                <button class="btn-pink" onclick="nextStep(3)">Next >_></button>
+            </div>
+        </div>
+
+        <!-- Step 3: The Letter -->
+        <div id="step3" class="step">
+            <img src="cat-kiss.gif" alt="My Love">
+            <h2 style="text-align: center;">Hello Bebi! <br><span class="kaomoji">(^3^)</span></h2>
+            
+            <div class="letter-content">
+                <p>Hi, bebi! Happy GF Day!❤️ Kahit di pa tayo hehe gusto pa rin kitang batiin. I love you so much, always. 🥹❤️</p>
+                
+                <p>Date tayo soon, ha? 🥹 Sana payagan akong pumunta sa UDM para makasama at makadate kita. I miss you so much. </p>
+                
+                <p>Happy GF Day ulit, bebi. I'll do my best to make every day feel like GF Day for you, because you deserve to feel loved every single day. I miss you, and I love you so much. ❤️</p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-pink" onclick="handleILoveYouClick(this)">click moko &#9829;</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Track if hearts have already started
+        let heartsStarted = false;
+
+        function nextStep(stepNumber) {
+            // Because of browser autoplay policies, this acts as a fallback to ensure the music starts on the first button click
+            const music = document.getElementById('bg-music');
+            if(music && music.paused) {
+                music.play().catch(e => console.log("Audio play failed:", e));
+            }
+
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(function(el) {
+                el.classList.remove('active');
+            });
+            // Show the targeted step
+            document.getElementById('step' + stepNumber).classList.add('active');
+
+            // Start falling hearts when they open the letter (Step 3)
+            if (stepNumber === 3 && !heartsStarted) {
+                startHearts();
+            }
+        }
+
+        // Logic to track "No ty" clicks
+        let noClickCount = 0;
+        function handleNoClick() {
+            noClickCount++;
+            if (noClickCount === 1) {
+                alert('pls');
+            } else {
+                alert('please bebi');
+            }   
+        }
+
+        // Logic for "I love you" button
+        function handleILoveYouClick(buttonElement) {
+            // Change the button text
+            buttonElement.innerText = "click moko ";
+
+            // 1. Play the audio
+            const helloMusic = document.getElementById('helloSound');
+            if (helloMusic) {
+                helloMusic.currentTime = 0; 
+                helloMusic.play().catch(e => {
+                    console.log("Audio error: " + e.message);
+                });
+            }
+
+            // 2. Show the picture box
+            document.getElementById('imageBox').style.display = 'flex';
+        }
+
+        // Logic to close the picture box
+        function closePicture() {
+            document.getElementById('imageBox').style.display = 'none';
+        }
+
+        // Logic for falling hearts
+        function startHearts() {
+            heartsStarted = true;
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '&#10084;'; // HTML entity for a heart
+                
+                // Randomize horizontal position, fall speed, and size
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 2 + 1 + 's'; // Between 1s and 3s
+                heart.style.fontSize = Math.random() * 20 + 15 + 'px'; // Between 15px and 35px
+                
+                document.body.appendChild(heart);
+                
+                // Remove the heart from the DOM after it finishes falling (5 seconds)
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 200); // Create a new heart every 200 milliseconds
+        }
+    </script>
+</body>
+</html>
